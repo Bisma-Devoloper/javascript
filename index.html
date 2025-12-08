@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Envato-like Template — EnvatoHub</title>
+  <meta name="description" content="Envato-style marketplace demo — carousel, cards, blog, testimonials, animations. Built with pure HTML, CSS and vanilla JavaScript.">
+  <meta name="keywords" content="envato, marketplace, templates, ui kit, carousel, vanilla js">
+  <meta name="author" content="Bisma">
+
+  <style>
+    /* ====== RESET & BASE ====== */
+    :root{
+      --bg:#f6f8fa;--card:#fff;--muted:#64748b;--accent:#14c97a;--accent-dark:#0ea66a;--nav-green:linear-gradient(90deg,#dff7e0,#ccf0d6);
+      --glass: rgba(255,255,255,0.6);
+      --dark-bg:#071012;--dark-card:#0d1619;--dark-muted:#9aa6ad
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial;line-height:1.4;background:var(--bg);color:#0b1220}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ====== NAVBAR ====== */
+    header.navbar{position:sticky;top:0;z-index:80;background:var(--nav-green);padding:12px 6vw;display:flex;align-items:center;gap:18px;box-shadow:0 8px 28px rgba(6,40,15,0.06);border-bottom:1px solid rgba(10,107,46,0.06)}
+    .brand{font-weight:800;color:#064f2a;font-size:1.25rem;display:flex;align-items:center;gap:10px}
+    .brand .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#13b86d,#0a6b2e);display:flex;align-items:center;justify-content:center;color:white;font-weight:900}
+
+    .search-wrap{flex:1;display:flex;justify-content:center}
+    .search{width:100%;max-width:520px;background:var(--card);display:flex;align-items:center;padding:6px;border-radius:999px;box-shadow:0 6px 22px rgba(6,40,15,0.04)}
+    .search input{flex:1;border:0;padding:10px 12px;border-radius:999px;font-size:0.95rem}
+    .search button{border:0;background:transparent;padding:8px;cursor:pointer;font-size:1rem}
+
+    nav.nav-links{display:flex;gap:12px;align-items:center}
+    nav.nav-links a{padding:8px 12px;border-radius:8px;font-weight:700}
+    nav.nav-links a:hover{background:rgba(0,0,0,0.04)}
+
+    /* Dark mode toggle */
+    .tog{display:flex;align-items:center;gap:8px}
+    .toggle{width:44px;height:24px;background:#e6f3ea;border-radius:999px;padding:3px;display:flex;align-items:center;cursor:pointer}
+    .knob{width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 4px 10px rgba(2,20,6,0.12);transition:transform .28s ease}
+
+    /* ====== HERO ====== */
+    main{padding:28px 6vw 60px}
+    .hero{display:grid;grid-template-columns:1fr 520px;gap:28px;align-items:center;margin-bottom:20px}
+    .kicker{display:inline-block;background:rgba(10,107,46,0.08);color:#0a6b2e;padding:6px 10px;border-radius:999px;font-weight:800;margin-bottom:12px;font-size:0.9rem}
+    .hero h1{font-size:2.4rem;line-height:1.05;margin-bottom:12px}
+    .lead{color:var(--muted);margin-bottom:18px}
+
+    .cta-wrap{display:flex;gap:14px;align-items:center}
+    .cta{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#06b36b);color:white;font-weight:800;cursor:pointer;box-shadow:0 12px 30px rgba(20,201,122,0.14);transition:transform .22s ease,box-shadow .22s ease}
+    .cta:hover{transform:translateY(-6px);box-shadow:0 24px 46px rgba(20,201,122,0.2)}
+    .cta .pulse{width:10px;height:10px;border-radius:50%;background:white;animation:ping 1.8s infinite}
+    @keyframes ping{0%{transform:scale(1);opacity:1}70%{transform:scale(1.8);opacity:0}100%{opacity:0}}
+
+    /* Animated caption */
+    .hero-caption{font-size:0.95rem;color:var(--muted);margin-bottom:8px;opacity:.95}
+
+    /* ====== CAROUSEL ====== */
+    .carousel{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 10px 36px rgba(6,40,15,0.06)}
+    .slides{display:flex;transition:transform .6s cubic-bezier(.2,.9,.2,1);will-change:transform}
+    .slide{min-width:100%;height:360px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:18px}
+    .slide .caption{background:linear-gradient(180deg,transparent,rgba(0,0,0,0.48));color:white;padding:12px 14px;border-radius:8px;max-width:85%}
+    .carousel-controls{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
+    .btn-ctrl{pointer-events:all;background:rgba(255,255,255,0.9);border-radius:8px;padding:8px 10px;font-weight:700;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(12,45,21,0.08)}
+
+    /* ====== CARDS ====== */
+    .cards-wrap{padding:28px;background:var(--card);border-radius:12px;box-shadow:0 6px 22px rgba(9,34,12,0.03)}
+    .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.98),#fff);border-radius:12px;overflow:hidden;padding-bottom:12px;cursor:pointer;border:1px solid rgba(10,10,10,0.03);transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-10px);box-shadow:0 24px 40px rgba(6,40,15,0.06)}
+    .card img{width:100%;height:160px;object-fit:cover}
+    .card .info{padding:12px}
+    .card h4{font-size:1rem;margin-bottom:6px}
+    .card p{font-size:0.9rem;color:var(--muted)}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);visibility:hidden;opacity:0;transition:opacity .18s ease,visibility .18s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal-card{background:var(--card);width:min(920px,96%);border-radius:12px;padding:18px;max-height:86vh;overflow:auto}
+
+    /* BLOGS */
+    .section{padding:34px 0}
+    .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .blog{background:linear-gradient(180deg,#fff,#fbfdff);border-radius:10px;padding:14px;box-shadow:0 6px 18px rgba(7,20,10,0.02)}
+    .blog img{height:160px;object-fit:cover;border-radius:6px;margin-bottom:10px}
+
+    /* TESTIMONIALS */
+    .testimonials{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:8px}
+    .testimonial{background:linear-gradient(180deg,#fff,#f7faf9);padding:18px;border-radius:12px;box-shadow:0 10px 30px rgba(5,25,12,0.04);flex:1;min-width:260px}
+    .test-slider{overflow:hidden}
+    .test-items{display:flex;transition:transform .5s ease}
+    .test-card{min-width:320px;padding:6px}
+
+    .anim-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+    .anim-row img{width:86px;height:86px;border-radius:12px;object-fit:cover;transform:translateY(0);transition:transform .5s ease}
+    .anim-row img:hover{transform:translateY(-8px) rotate(-3deg)}
+
+    /* FOOTER */
+    footer{background:linear-gradient(180deg,#072816,#062018);color:#e6f3ea;padding:36px 6vw;margin-top:26px;border-top:4px solid rgba(20,201,122,0.08)}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 220px;gap:18px}
+    .socials a{display:inline-block;margin-right:10px}
+    .footer-bottom{margin-top:18px;border-top:1px solid rgba(255,255,255,0.06);padding-top:16px;font-size:0.92rem;color:rgba(255,255,255,0.85)}
+
+    /* RESPONSIVE */
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.search-wrap{display:none}.footer-grid{grid-template-columns:1fr}} 
+
+    /* DARK THEME */
+    .dark{background:var(--dark-bg);color:#e6f3ea}
+    .dark header.navbar{background:linear-gradient(90deg,#042a1f,#06382c)}
+    .dark .card,.dark .modal-card,.dark .blog{background:var(--dark-card);box-shadow:none;border:1px solid rgba(255,255,255,0.03)}
+    .dark .lead{color:var(--dark-muted)}
+
+    /* small helpers */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar" role="banner">
+    <div class="brand" aria-label="Envato Hub">
+      <div class="logo" aria-hidden="true">E</div>
+      <div>EnvatoHub</div>
+    </div>
+
+    <div class="search-wrap">
+      <form class="search" role="search" onsubmit="event.preventDefault();doSearch();">
+        <input id="navSearch" aria-label="Search site" placeholder="Search items, templates, photos..." />
+        <button type="button" onclick="doSearch()" aria-label="Search button">🔍</button>
+      </form>
+    </div>
+
+    <nav class="nav-links" role="navigation" aria-label="Main navigation">
+      <a href="#contact">Contact</a>
+      <a href="#help">Help</a>
+      <a href="#pricing">Pricing</a>
+      <div class="tog" title="Toggle dark mode">
+        <div id="themeToggle" class="toggle" role="button" aria-pressed="false" tabindex="0">
+          <div class="knob" id="knob"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-caption">Marketplace • Premium</div>
+        <h1>Create, buy & sell digital assets — beautifully animated.</h1>
+        <p class="lead">This demo includes responsive layout, smooth animations, modal cards, carousel, testimonials and accessibility improvements. Built using pure (vanilla) JavaScript.</p>
+        <div class="cta-wrap">
+          <button class="cta" id="ctaBtn" onclick="ctaAction()"><span class="pulse" aria-hidden="true"></span> Get Started</button>
+          <a href="#cards" style="font-weight:700;color:#0b6b3a;align-self:center">Explore Items →</a>
+        </div>
+      </div>
+
+      <aside>
+        <div class="carousel" id="carousel" aria-roledescription="carousel">
+          <div class="slides" id="slides">
+            <div class="slide" role="group" aria-label="slide 1" style="background-image:url('https://images.unsplash.com/photo-1504274066651-8d31a536b11a?auto=format&fit=crop&w=1200&q=60')">
+              <div class="caption"><strong>Modern UI Kits</strong><div style="font-size:0.9rem;opacity:.95">UI components for modern apps</div></div>
+            </div>
+            <div class="slide" role="group" aria-label="slide 2" style="background-image:url('python\ code.jpg')">
+              <div class="caption"><strong>Awesome Templates</strong><div style="font-size:0.9rem;opacity:.95">Landing pages, portfolios & more</div></div>
+            </div>
+            <div class="slide" role="group" aria-label="slide 3" style="background-image:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=60')">
+              <div class="caption"><strong>Stock Photos</strong><div style="font-size:0.9rem;opacity:.95">Beautiful photos for any project</div></div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="btn-ctrl" id="prev" aria-label="Previous">◀</button>
+            <button class="btn-ctrl" id="next" aria-label="Next">▶</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- CARDS -->
+    <section id="cards" class="cards-wrap">
+      <h3 style="margin-bottom:12px">Featured Items</h3>
+      <div class="cards-grid" role="list">
+
+        <div class="card" role="listitem" tabindex="0" data-title="Creative UI Kit" data-desc="A compact UI kit with responsive components" data-img="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=60" onclick="openModal(this)">
+          <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=60" alt="Creative UI Kit"/>
+          <div class="info"><h4>Creative UI Kit</h4><p>UI components for fast prototyping</p></div>
+        </div>
+
+        <div class="card" role="listitem" tabindex="0" data-title="Minimal Landing" data-desc="A minimal conversion-focused landing" data-img="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=60" onclick="openModal(this)">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=60" alt="Minimal Landing"/>
+          <div class="info"><h4>Minimal Landing</h4><p>Conversion-ready templates</p></div>
+        </div>
+
+        <div class="card" role="listitem" tabindex="0" data-title="Icon Pack" data-desc="500+ vector icons" data-img="brain.jpg" onclick="openModal(this)">
+          <img src="brain.jpg" alt="Icon Pack"/>
+          <div class="info"><h4>Icon Pack</h4><p>SVG icons for interfaces</p></div>
+        </div>
+
+        <div class="card" role="listitem" tabindex="0" data-title="Illustrations" data-desc="Hand-drawn illustration set" data-img="https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=1200&q=60" onclick="openModal(this)">
+          <img src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=1200&q=60" alt="Illustrations"/>
+          <div class="info"><h4>Illustrations</h4><p>Custom vector artwork</p></div>
+        </div>
+
+        <div class="card" role="listitem" tabindex="0" data-title="Stock Photos" data-desc="Curated lifestyle stock photos" data-img="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=60" onclick="openModal(this)">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=60" alt="Stock Photos"/>
+          <div class="info"><h4>Stock Photos</h4><p>For blogs, headers and ads</p></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" onclick="closeModal(event)">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button style="float:right;background:#efefef;border:0;padding:6px 8px;border-radius:6px;cursor:pointer" onclick="closeModal(event)">Close</button>
+        <h3 id="modalTitle">Title</h3>
+        <img id="modalImg" style="width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:12px 0" alt="modal image" />
+        <p id="modalDesc"></p>
+      </div>
+    </div>
+
+    <!-- BLOGS -->
+    <section class="section">
+      <h3 style="margin-bottom:12px">Latest from our blog</h3>
+      <div class="blog-grid">
+        <article class="blog">
+          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1200&q=60" alt="blog"/>
+          <h4>How to build a modern landing</h4>
+          <p>Quick tips on layout, typography and product messaging.</p>
+        </article>
+
+        <article class="blog">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=60" alt="blog"/>
+          <h4>Design systems for teams</h4>
+          <p>When to invest in a design system and how to start small.</p>
+        </article>
+
+        <article class="blog">
+          <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=1200&q=60" alt="blog"/>
+          <h4>Animations that convert</h4>
+          <p>Micro-interactions and motion to improve user experience.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" style="background:var(--card);border-radius:12px;padding:22px">
+      <h3>What our customers say</h3>
+      <div class="testimonials">
+        <div class="testimonial">
+          <div class="test-slider" id="testSlider">
+            <div class="test-items" id="testItems">
+              <div class="test-card"><strong>Fatima Khan</strong><p style="margin-top:8px">"Amazing marketplace — found a perfect template in minutes."</p></div>
+              <div class="test-card"><strong>Ali Raza</strong><p style="margin-top:8px">"High quality assets and fast downloads."</p></div>
+              <div class="test-card"><strong>Sana Mir</strong><p style="margin-top:8px">"Easy to use and great animations."</p></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px"><button onclick="prevTest()" class="btn-ctrl">◀</button><button onclick="nextTest()" class="btn-ctrl">▶</button></div>
+        </div>
+
+        <div style="width:420px">
+          <h4 style="margin-bottom:10px">Our creative partners</h4>
+          <div class="anim-row" id="animRow">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=60" alt="p1">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=60" alt="p2">
+            <img src="https://images.unsplash.com/photo-1502764613149-7f1d229e230f?auto=format&fit=crop&w=800&q=60" alt="p3">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=60" alt="p4">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>EnvatoHub</h3>
+        <p>Helping creators buy and sell digital assets since 2025.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul style="list-style:none;margin-top:8px">
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#help">Help Center</a></li>
+          <li><a href="#contact">Contact Sales</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <div class="socials">
+          <a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a>
+          <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://wa.me/" target="_blank" rel="noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> EnvatoHub — Built with ♥. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Helper selectors
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+
+    // Search
+    function doSearch(){const q = $('#navSearch').value.trim();if(!q){alert('Search karo pehle 🙂');return}alert('Search: '+q)}
+
+    // CTA animation
+    const cta = document.getElementById('ctaBtn');
+    setInterval(()=>{cta.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:1600,iterations:1})},2800)
+    function ctaAction(){alert('Signup flow placeholder — replace with real link')}
+
+    // CAROUSEL
+    const slides = document.getElementById('slides'); const total = slides.children.length; let idx=0;
+    function show(i){if(i<0)i=total-1; if(i>=total)i=0; idx=i; slides.style.transform='translateX('+-idx*100+'%)'; updateAriaSlide();}
+    $('#next').addEventListener('click',()=>show(idx+1)); $('#prev').addEventListener('click',()=>show(idx-1));
+    let auto = setInterval(()=>show(idx+1),4500);
+    $('#carousel').addEventListener('mouseover',()=>clearInterval(auto)); $('#carousel').addEventListener('mouseout',()=>auto=setInterval(()=>show(idx+1),4500));
+    function updateAriaSlide(){ slides.querySelectorAll('.slide').forEach((el,i)=>el.setAttribute('aria-hidden', i!==idx)); }
+    updateAriaSlide();
+
+    // CARDS MODAL
+    const modal = document.getElementById('modal');
+    function openModal(el){
+      const title = el.dataset.title||''; const desc = el.dataset.desc||''; const img = el.dataset.img||'';
+      $('#modalTitle').innerText = title; $('#modalDesc').innerText = desc;
+      // check if local file or remote
+      const isRemote = img.startsWith('http');
+      const finalSrc = isRemote ? img : img; // leave as-is; user can supply local file (brain.jpg)
+      $('#modalImg').src = finalSrc;
+      modal.classList.add('open');
+      // focus trap minimal
+      document.activeElement && document.activeElement.blur();
+      setTimeout(()=>$('.modal-card').focus(),120);
+    }
+    function closeModal(e){ if(e && (e.target===modal || e.target.tagName==='BUTTON')){ modal.classList.remove('open'); } }
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') modal.classList.remove('open'); });
+
+    // Make cards keyboard-accessible
+    $$('.card').forEach(c=>{ c.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' ') openModal(c); }) });
+
+    // TESTIMONIAL slider
+    const testItems = document.getElementById('testItems'); let tIdx=0; const tCount = testItems.children.length;
+    function updateTest(){ testItems.style.transform = 'translateX(' + (-tIdx*320) + 'px)'; }
+    function nextTest(){ tIdx = (tIdx+1) % tCount; updateTest(); }
+    function prevTest(){ tIdx = (tIdx-1 + tCount) % tCount; updateTest(); }
+    setInterval(()=>{ nextTest(); },5200);
+
+    // Theme toggle (dark mode) — remembers choice
+    const body = document.body; const themeToggle = $('#themeToggle'); const knob = $('#knob');
+    function setDark(d){ if(d){ body.classList.add('dark'); themeToggle.setAttribute('aria-pressed','true'); knob.style.transform='translateX(20px)'; localStorage.setItem('envato_dark','1') } else { body.classList.remove('dark'); themeToggle.setAttribute('aria-pressed','false'); knob.style.transform='translateX(0)'; localStorage.removeItem('envato_dark') } }
+    function toggleDark(){ setDark(!body.classList.contains('dark')); }
+    // restore
+    if(localStorage.getItem('envato_dark')) setDark(true);
+
+    // Footer year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Accessibility: make theme toggle keyboard-operable
+    themeToggle.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); toggleDark(); } });
+
+    /*
+    <script type="application/ld+json">{
+      "@context":"https://schema.org","@type":"WebSite","name":"EnvatoHub Demo","url":"https://example.com"
+    }// DARK MODE FIX
+const body=document.body;
+const toggleBtn=document.querySelector('#darkToggle');
+function toggleDark(){ body.classList.toggle('dark-mode'); }
+if(toggleBtn){ toggleBtn.addEventListener('click',toggleDark); toggleBtn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ') toggleDark();}); }
+</script>
+    <script>
+  // SEARCH
+  function doSearch(){
+    const q = document.getElementById('navSearch').value.trim();
+    if(!q){ alert('Search karo pehle 🙂'); return; }
+    alert('Search: '+q);
+  }
+
+  // CTA
+  function ctaAction(){ alert('CTA working!'); }
+
+  // CARDS MODAL
+  const modal = document.getElementById('modal');
+  function openModal(card){
+    const title = card.dataset.title || '';
+    const desc = card.dataset.desc || '';
+    const img = card.dataset.img || '';
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalDesc').innerText = desc;
+    document.getElementById('modalImg').src = img;
+    modal.classList.add('open');
+  }
+  function closeModal(e){
+    if(e.target===modal || e.target.tagName==='BUTTON'){ modal.classList.remove('open'); }
+  }
+  document.addEventListener('keydown', e => { if(e.key==='Escape') modal.classList.remove('open'); });
+
+  // TESTIMONIALS
+  const testItems = document.getElementById('testItems');
+  let tIdx = 0;
+  const tCount = testItems ? testItems.children.length : 0;
+  function updateTest(){ if(testItems) testItems.style.transform = 'translateX(' + (-tIdx*320) + 'px)'; }
+  function nextTest(){ tIdx = (tIdx+1)%tCount; updateTest(); }
+  function prevTest(){ tIdx = (tIdx-1+tCount)%tCount; updateTest(); }
+
+  // THEME TOGGLE
+  const body = document.body;
+  const themeToggle = document.getElementById('themeToggle');
+  const knob = document.getElementById('knob');
+  function setDark(d){
+    if(d){
+      body.classList.add('dark');
+      themeToggle.setAttribute('aria-pressed','true');
+      knob.style.transform='translateX(20px)';
+      localStorage.setItem('envato_dark','1');
+    } else {
+      body.classList.remove('dark');
+      themeToggle.setAttribute('aria-pressed','false');
+      knob.style.transform='translateX(0)';
+      localStorage.removeItem('envato_dark');
+    }
+  }
+  function toggleDark(){ setDark(!body.classList.contains('dark')); }
+  if(localStorage.getItem('envato_dark')) setDark(true);
+  if(themeToggle){
+    themeToggle.addEventListener('click', toggleDark);
+    themeToggle.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') toggleDark(); });
+  }
+
+  // CAROUSEL
+  const slides = document.getElementById('slides'); 
+  let idx = 0;
+  const total = slides ? slides.children.length : 0;
+  function show(i){ if(i<0)i=total-1; if(i>=total)i=0; idx=i; if(slides) slides.style.transform='translateX('+-idx*100+'%)'; updateAriaSlide(); }
+  function updateAriaSlide(){ if(slides) slides.querySelectorAll('.slide').forEach((el,i)=>el.setAttribute('aria-hidden',i!==idx)); }
+  const nextBtn = document.getElementById('next'), prevBtn = document.getElementById('prev');
+  if(nextBtn) nextBtn.addEventListener('click', ()=>show(idx+1));
+  if(prevBtn) prevBtn.addEventListener('click', ()=>show(idx-1));
+  let auto = setInterval(()=>show(idx+1),4500);
+  const carousel = document.getElementById('carousel');
+  if(carousel){
+    carousel.addEventListener('mouseover', ()=>clearInterval(auto));
+    carousel.addEventListener('mouseout', ()=>auto=setInterval(()=>show(idx+1),4500));
+  }
+  updateAriaSlide();
+
+  // FOOTER YEAR
+  const y = document.getElementById('year');
+  if(y) y.innerText = new Date().getFullYear();
+</script>
+
+  </script>
+<script>
+
+function ctaAction(){ alert('CTA working!'); }
+</script>
+<script>
+// SAFE FALLBACK DEFINITIONS TO FIX ERRORS
+function doSearch(){ console.log('Search triggered'); }
+function openModal(card){ console.log('Modal open', card); }
+function nextTest(){ console.log('Next testimonial'); }
+function prevTest(){ console.log('Previous testimonial'); }
+</script>
+</body>
+</html>
